@@ -69,6 +69,77 @@
         .links a:hover {
             color: #e8e8e8;
         }
+        .waitlist-form {
+            margin: 3rem 0;
+            padding: 2rem 0;
+        }
+        .waitlist-form h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .waitlist-form p {
+            color: #a8a8a8;
+            margin-bottom: 1.5rem;
+        }
+        .waitlist-form form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .waitlist-form input[type="email"] {
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #e8e8e8;
+            width: 320px;
+            max-width: 100%;
+            transition: border-color 0.2s;
+        }
+        .waitlist-form input[type="email"]:focus {
+            outline: none;
+            border-color: #00D4AA;
+        }
+        .waitlist-form button {
+            padding: 12px 32px;
+            font-size: 16px;
+            background: #00D4AA;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        .waitlist-form button:hover {
+            opacity: 0.85;
+        }
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .language-switcher select {
+            padding: 8px 16px;
+            font-size: 14px;
+            background: #1a1a1a;
+            color: #e8e8e8;
+            border: 1px solid #333;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        .language-switcher select:hover {
+            border-color: #00D4AA;
+        }
+        .language-switcher select:focus {
+            outline: none;
+            border-color: #00D4AA;
+        }
         @media (max-width: 600px) {
             h1 {
                 font-size: 2rem;
@@ -81,25 +152,86 @@
                 text-align: center;
                 margin: 10px 0;
             }
+            .waitlist-form form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .waitlist-form input[type="email"],
+            .waitlist-form button {
+                width: 100%;
+            }
+            .language-switcher {
+                position: static;
+                text-align: right;
+                margin-bottom: 20px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="language-switcher">
+        <select id="languageSelect" onchange="switchLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+        </select>
+    </div>
+
     <div class="container">
         <h1>StepGate</h1>
-        <div class="tagline">Walk to unlock your apps</div>
-        
+        <div class="tagline" data-en="Walk to unlock your apps" data-fr="Marchez pour déverrouiller vos applications">Walk to unlock your apps</div>
+
         <div class="description">
-            <p>Take control of your screen time with a simple challenge: walk to earn access to your apps. Set your daily step goals and watch as distractions become motivation to move.</p>
+            <p data-en="Take control of your screen time with a simple challenge: walk to earn access to your apps. Set your daily step goals and watch as distractions become motivation to move." data-fr="Prenez le contrôle de votre temps d'écran avec un défi simple : marchez pour accéder à vos applications. Fixez vos objectifs de pas quotidiens et regardez les distractions devenir une motivation pour bouger.">Take control of your screen time with a simple challenge: walk to earn access to your apps. Set your daily step goals and watch as distractions become motivation to move.</p>
         </div>
-        
-        <a href="#" class="cta">Download on the App Store</a>
-        
+
+        <div class="waitlist-form">
+            <h2 data-en="Join the Waitlist" data-fr="Rejoignez la liste d'attente">Join the Waitlist</h2>
+            <p data-en="Be the first to know when StepGate launches" data-fr="Soyez le premier informé du lancement de StepGate">Be the first to know when StepGate launches</p>
+
+            <form action="https://formspree.io/f/xlgwrypq" method="POST">
+                <input type="hidden" name="_next" value="thanks.html">
+                <input
+                type="email"
+                name="email"
+                id="emailInput"
+                placeholder="Enter your email"
+                data-placeholder-en="Enter your email"
+                data-placeholder-fr="Entrez votre email"
+                required
+                >
+                <button type="submit" data-en="Join Waitlist" data-fr="Rejoindre la liste">Join Waitlist</button>
+            </form>
+        </div>
+
+
         <div class="links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-            <a href="mailto:julesdeparispro@gmail.com">Contact Support</a>
+            <a href="privacy.html" data-en="Privacy Policy" data-fr="Politique de confidentialité">Privacy Policy</a>
+            <a href="terms.html" data-en="Terms of Service" data-fr="Conditions d'utilisation">Terms of Service</a>
+            <a href="mailto:julesdeparispro@gmail.com" data-en="Contact Support" data-fr="Support Contact">Contact Support</a>
         </div>
     </div>
+
+    <script>
+        // Check for saved language preference or default to English
+        const savedLang = localStorage.getItem('language') || 'en';
+        if (savedLang === 'fr') {
+            document.getElementById('languageSelect').value = 'fr';
+            switchLanguage('fr');
+        }
+
+        function switchLanguage(lang) {
+            // Save preference
+            localStorage.setItem('language', lang);
+
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (element.tagName === 'INPUT') {
+                    element.placeholder = element.getAttribute('data-placeholder-' + lang);
+                } else {
+                    element.textContent = element.getAttribute('data-' + lang);
+                }
+            });
+        }
+    </script>
 </body>
 </html>
